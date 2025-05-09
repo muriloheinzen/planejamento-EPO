@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 
 import { environment } from '../../../../environments/environment';
 import { Colaborador, RetornoColaborador } from './models/colaborador.model';
@@ -28,6 +28,8 @@ export class InformacoesColaboradorService {
   };
 
   private http = inject(HttpClient);
+
+  public searchChange$ = new BehaviorSubject<string>('');
 
   public obterInformacoesColaborador(): Observable<RetornoColaborador> {
     return this.http.post<RetornoColaborador>(environment.plugin.invoke, {

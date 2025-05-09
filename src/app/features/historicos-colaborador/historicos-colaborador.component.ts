@@ -83,13 +83,15 @@ export class HistoricosColaboradorComponent implements OnInit, AfterViewInit {
 
   async inicializarBuscaProjetos(): Promise<void> {
     await this.buscaProjetos();
+    this.dadosProjetoComponent.inicializaBuscaColaboradores();
     this.tratarProjetos();
     this.dadosProjetoComponent.preencheListaProejtos(this.listaProejtos);
   }
 
   async reinicializarComponente(): Promise<void> {
-    this.inicializaComponente();
-    await this.inicializarBuscaProjetos();
+    await this.buscaProjetos();
+    this.tratarProjetos();
+    this.dadosProjetoComponent.preencheListaProejtos(this.listaProejtos);
   }
 
   tratarProjetos(): void {
@@ -221,37 +223,4 @@ export class HistoricosColaboradorComponent implements OnInit, AfterViewInit {
         ),
     };
   }
-
-  // retornaApontamentosAlterados(): ApontamentosPersistencia[] {
-  //   let apontamentos: ApontamentosPersistencia[] = [];
-  //   this.apontamentoHorasComponent?.listaApontamentosAtual.forEach(
-  //     (apontamento: Apontamento, index: number) => {
-  //       if (apontamento.alterado)
-  //         apontamentos.push({
-  //           nCodigoProjeto: Number(
-  //             this.apontamentoHorasComponent?.data.apontamentos[index]
-  //               .NCodigoProjeto
-  //           ),
-  //           nQuantidade: Number(
-  //             this.apontamentoHorasComponent?.data.apontamentos[index]
-  //               .NQuantidade
-  //           ),
-  //           aTipo: 'E',
-  //         });
-  //     }
-  //   );
-
-  //   this.apontamentoHorasComponent?.listaApontamentosAtual.forEach(
-  //     (apontamento: Apontamento) => {
-  //       if (apontamento.alterado)
-  //         apontamentos.push({
-  //           nCodigoProjeto: Number(apontamento.NCodigoProjeto),
-  //           nQuantidade: Number(apontamento.NQuantidade),
-  //           aTipo: 'I',
-  //         });
-  //     }
-  //   );
-
-  //   return apontamentos;
-  // }
 }

@@ -106,6 +106,11 @@ export class DadosProjetoComponent implements OnInit {
     this.emitirProjeto();
   }
 
+  inicializaBuscaColaboradores(top?: number): void {
+    if (this.buscaColaboradoresComponent)
+      this.buscaColaboradoresComponent.opcoesIniciais(top);
+  }
+
   emitirProjeto(): void {
     this.projetoSelecionadoEmit.emit(this.projetoSelecionado);
   }
@@ -138,11 +143,16 @@ export class DadosProjetoComponent implements OnInit {
     this.colaboradorSelecionado.nIdProjetoVinculado =
       this.projetoSelecionado.NId;
 
+    this.buscaColaboradoresComponent.limparFormulario();
+    this.inicializaBuscaColaboradores(10);
     this.apresentarErroColaboradorDuplicado(false);
     this.colaboradorAdicionado.emit(this.colaboradorSelecionado);
   }
 
   validarHabilitarBotaoAdicionar(): boolean {
+    this.selecionarColaborador(
+      this.buscaColaboradoresComponent.retornaColaboradorSelecionado()
+    );
     return (
       this.desabilitar ||
       !this.projetoSelecionado ||

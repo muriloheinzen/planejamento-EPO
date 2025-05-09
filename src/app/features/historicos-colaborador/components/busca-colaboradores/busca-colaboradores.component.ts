@@ -61,7 +61,7 @@ export class BuscaColaboradoresComponent implements OnInit {
 
   constructor(private fb: FormBuilder) {}
 
-  searchChange$ = new BehaviorSubject('');
+  // searchChange$ = new BehaviorSubject('');
   desabilitar = false;
   isLoadingColaboradores = false;
   inicializando = false;
@@ -78,7 +78,7 @@ export class BuscaColaboradoresComponent implements OnInit {
   formDadosSolicitacao: FormGroup;
 
   ngOnInit(): void {
-    this.searchChange$
+    this.informacoesColaboradorService.searchChange$
       .asObservable()
       .pipe(
         debounceTime(500),
@@ -103,11 +103,12 @@ export class BuscaColaboradoresComponent implements OnInit {
       });
 
     this.buildForm();
-    this.opcoesIniciais();
+    // this.opcoesIniciais();
   }
 
   limparFormulario(): void {
     this.formDadosSolicitacao.get('colaboradorSelecionado').setValue(null);
+    this.cleanSelect();
   }
 
   inicializarListaColaboradores(colaboradores: Colaborador[]): void {
@@ -120,6 +121,12 @@ export class BuscaColaboradoresComponent implements OnInit {
       colaboradorSelecionado: null,
       colaboradoresArray: this.fb.array([]),
     });
+  }
+
+  retornaColaboradorSelecionado(): Colaborador | null {
+    return (
+      this.formDadosSolicitacao.get('colaboradorSelecionado')?.value || null
+    );
   }
 
   selecionaColaborador(event: DropdownChangeEvent): void {
@@ -147,6 +154,7 @@ export class BuscaColaboradoresComponent implements OnInit {
     this.top = 100;
     this.skip = 0;
     this.isEndColaboradores = false;
+    this.search = '';
   }
 
   loadColaboradores(): Observable<RetornoColaborador> {
@@ -167,7 +175,7 @@ export class BuscaColaboradoresComponent implements OnInit {
   }
 
   onSearch(search: string): void {
-    this.searchChange$.next(search);
+    this.informacoesColaboradorService.searchChange$.next(search);
   }
 
   onScrollToBottom(): void {
@@ -190,7 +198,11 @@ export class BuscaColaboradoresComponent implements OnInit {
     }
   }
 
-  opcoesIniciais(): void {
+  opcoesIniciais(top?: number): void {
+    if (top) {
+      this.cleanSelect();
+      this.top = top;
+    }
     this.inicializando = true;
     const colaboradores = firstValueFrom(this.loadColaboradores());
 
@@ -206,6 +218,7 @@ export class BuscaColaboradoresComponent implements OnInit {
         colaboradores.outputData.colaboradores
       );
       this.inicializando = false;
+      this.isLoadingColaboradores = false;
     });
   }
 

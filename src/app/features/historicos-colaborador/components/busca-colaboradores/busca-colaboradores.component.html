@@ -35,8 +35,6 @@
     [emptyMessage]="'Nenhum colaborador disponível'"
     [editable]="true"
     (ngModelChange)="onSearch($event)"
-    (onChange)="selecionaColaborador($event)"
-    (onScrollToBottom)="onScrollToBottom()"
     [loading]="isLoadingColaboradores || inicializando"
     [virtualScroll]="true"
     [virtualScrollItemSize]="30"
